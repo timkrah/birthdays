@@ -1,0 +1,31 @@
+# Password protection for the birthday page. Lives in the page's subfolder;
+# the WordPress .htaccess in the document root stays untouched.
+
+<If "%{HTTPS} == 'on'">
+    AuthType Basic
+    AuthName "Geburtstage"
+    # Must be the absolute server path of this folder.
+    AuthUserFile /www/wordpress/birthdays/.htpasswd
+    Require valid-user
+</If>
+<Else>
+    # Plain HTTP would send the password unencrypted: deny, and send the browser to HTTPS.
+    # Deny (not just redirect) so the folder stays locked even if the redirect fails.
+    Require all denied
+    ErrorDocument 403 https://your.domain.com/birthdays/
+</Else>
+
+# Without this, WordPress answers the 401 with its own 404 page and no login prompt appears.
+ErrorDocument 401 default
+
+# Never serve .htaccess/.htpasswd. Must be an <If> placed after the one above:
+# <If> blocks merge last, so a <Files> deny would be overridden by "Require valid-user".
+<If "%{REQUEST_URI} =~ m#/\.ht#">
+    Require all denied
+</If>
+
+# No directory listing, no search engine indexing.
+Options -Indexes
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

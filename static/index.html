@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geburtstage · ZEN Taekwon-Do Center</title>
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="ds/logo-quer-farbig.png" alt="ZEN Taekwon-Do Center Feldkirch">
+  <div class="top__text">
+    <p class="kicker">Aktive Mitglieder</p>
+    <h1>Geburtstage</h1>
+  </div>
+  <div class="top__meta">
+    <p class="small" id="quelle"></p>
+  </div>
+</header>
+
+<main>
+  <p class="fehler" id="fehler" role="alert" hidden></p>
+
+  <section class="zen-card zen-card--brand hero" aria-labelledby="hero-kicker">
+    <div class="zen-card__body">
+      <p class="zen-card__kicker" id="hero-kicker">Nächster Geburtstag</p>
+      <div id="hero"></div>
+    </div>
+  </section>
+
+  <section class="tabelle" aria-labelledby="t-liste">
+    <h2 id="t-liste">Alle Geburtstage</h2>
+    <p class="small hinweis">Fahre mit der Maus über eine Zeile, um den Gürtel zu sehen. Geburtsdatum sortiert nach Tag und Monat.</p>
+    <div class="scroll" id="scroll">
+      <table>
+        <thead><tr>
+          <th scope="col" aria-sort="none"><button type="button" data-key="vorname">Vorname</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-key="nachname">Nachname</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-key="geburtsdatum">Geburtsdatum</button></th>
+          <th scope="col" aria-sort="none" class="num"><button type="button" data-key="alter">Alter</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Kennzahlen"></section>
+
+  <div class="grid">
+    <section class="zen-card zen-card--soft" aria-labelledby="t-gruppen">
+      <div class="zen-card__body">
+        <h2 class="zen-card__title" id="t-gruppen">Altersgruppen</h2>
+        <div id="gruppen"></div>
+      </div>
+    </section>
+    <section class="zen-card zen-card--soft" aria-labelledby="t-bald">
+      <div class="zen-card__body">
+        <h2 class="zen-card__title" id="t-bald">Die nächsten 30 Tage</h2>
+        <ul class="liste" id="bald"></ul>
+      </div>
+    </section>
+    <section class="zen-card zen-card--soft" aria-labelledby="t-wechsel">
+      <div class="zen-card__body">
+        <h2 class="zen-card__title" id="t-wechsel">Gruppenwechsel in 90 Tagen</h2>
+        <ul class="liste" id="wechsel"></ul>
+      </div>
+    </section>
+    <section class="zen-card zen-card--soft" aria-labelledby="t-rund">
+      <div class="zen-card__body">
+        <h2 class="zen-card__title" id="t-rund">Runde Geburtstage in 12 Monaten</h2>
+        <ul class="liste" id="rund"></ul>
+      </div>
+    </section>
+    <section class="zen-card zen-card--soft wide" aria-labelledby="t-guertel">
+      <div class="zen-card__body">
+        <h2 class="zen-card__title" id="t-guertel">Gürtel</h2>
+        <div id="guertel"></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>

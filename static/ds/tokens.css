@@ -1,0 +1,20 @@
+/* Excerpt from the design system "ZEN Taekwon-Do Center" (project/tokens.css): light theme + fonts in use. */
+:root {
+  --white: #ffffff; --green-50: #f2f4eb; --gray-300: #d1d1d1; --green-300: #c0c479;
+  --green-500: #768e20; --green-700: #596301; --green-900: #292d01; --olive-black: #0d0f01;
+  --gray-600: #666666; --green-logo: #98c048;
+  --surface: var(--white); --surface-soft: var(--green-50); --surface-brand: var(--green-logo);
+  --surface-inverse: var(--olive-black); --ink: var(--olive-black); --ink-strong: var(--green-900);
+  --ink-muted: var(--gray-600); --ink-inverse: var(--white); --on-brand: var(--olive-black);
+  --link: var(--green-700); --action: var(--green-500); --action-hover: var(--green-logo);
+  --on-action: var(--olive-black); --border: var(--gray-300); --border-strong: var(--green-500);
+  --focus-ring: var(--green-700);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --button-pad-y: 11px; --button-pad-x: 23px;
+  --radius-sm: 3px; --radius-md: 4px; --radius-full: 9999px;
+  --font-sans: "Univers Condensed", "Arial Narrow", Arial, sans-serif;
+}
+@font-face { font-family: "Univers Condensed"; src: url("fonts/UniversCondensed-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Univers Condensed"; src: url("fonts/UniversCondensed-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Univers Condensed"; src: url("fonts/UniversCondensed-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }

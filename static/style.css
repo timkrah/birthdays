@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/27px var(--font-sans); }
+h1, h2 { color: var(--ink-strong); margin: 0; }
+h1 { font: 700 64px/64px var(--font-sans); } /* Univers 67 = Univers Condensed Bold */
+h2 { font: 700 32px/36px var(--font-sans); }
+.kicker { margin: 0; font-size: 14px; line-height: 20px; font-weight: 300; letter-spacing: .4em; text-transform: uppercase; color: var(--ink-muted); }
+.small { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--border); }
+.logo { height: 64px; width: auto; }
+.top__meta { margin-left: auto; display: flex; align-items: center; gap: var(--space-4); }
+
+main { max-width: 1200px; margin: 0 auto; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.fehler { margin: 0; padding: var(--space-4); border: 2px dashed var(--ink-strong); border-radius: var(--radius-md); font-weight: 700; }
+
+.hero__name { font: 700 40px/44px var(--font-sans); margin: 0; }
+.hero__info { margin: 0; font-size: 20px; line-height: 30px; }
+.hero__info strong { font-weight: 700; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
+.stat { padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.stat__value { display: block; font: 700 40px/44px var(--font-sans); color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-5); }
+.wide { grid-column: 1 / -1; }
+
+/* Bars: one series, one colour; value as text beside it. */
+.bars { display: grid; grid-template-columns: max-content 1fr 3ch; gap: var(--space-2) var(--space-3); align-items: center; margin: 0; }
+.bars dt { font-size: 16px; line-height: 20px; }
+.bars dt span { color: var(--ink-muted); font-size: 15px; }
+.bars dd { margin: 0; }
+.bar { display: block; height: 14px; min-width: 2px; background: var(--green-500); border-radius: 0 4px 4px 0; }
+.bars dd.val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars dt:hover + dd .bar, .bars dd:hover .bar { background: var(--green-700); }
+
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.liste li { display: flex; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--border); padding-bottom: var(--space-2); }
+.liste li:last-child { border-bottom: 0; }
+.liste .wann { color: var(--ink-muted); white-space: nowrap; }
+.leer { color: var(--ink-muted); }
+
+.tabelle { display: flex; flex-direction: column; gap: var(--space-3); }
+.scroll { position: relative; max-height: 60vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+table { width: 100%; border-collapse: collapse; }
+thead th { position: sticky; top: 0; background: var(--surface-soft); text-align: left; border-bottom: 1px solid var(--border-strong); z-index: 1; }
+th button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: var(--space-3) var(--space-4); font-weight: 700; color: var(--ink-strong); cursor: pointer; }
+th button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+th button::after { content: " ↕"; color: var(--ink-muted); }
+th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--ink-strong); }
+th[aria-sort="descending"] button::after { content: " ↓"; color: var(--ink-strong); }
+td { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.num { text-align: right; }
+th.num button { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; }
+tbody tr { cursor: default; }
+tbody tr:hover { background: var(--surface-soft); }
+tbody tr:focus { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+tbody tr.is-next { background: var(--surface-brand); color: var(--on-brand); font-weight: 700; }
+tbody tr.is-next td:first-child { box-shadow: inset 6px 0 0 var(--green-700); }
+.zen-badge { margin-left: var(--space-2); vertical-align: middle; }
